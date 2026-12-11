@@ -41,12 +41,6 @@ body::before {
   background: transparent;
 }
 
-/* subtle orange wash only when no photo zones (e.g. rules page) */
-body.page-rules::before {
-  background:
-    radial-gradient(ellipse at 10% 0, rgba(233, 165, 22, 0.08), transparent 35rem),
-    radial-gradient(ellipse at 100% 55%, rgba(182, 102, 214, 0.045), transparent 42rem);
-}
 
 ::selection {
   background: rgba(233, 165, 22, 0.35);
@@ -72,10 +66,10 @@ a:focus-visible {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(9, 9, 12, 0.84);
+  background: rgba(9, 9, 12, 0.72);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
 }
 
 .nav-wrap {
@@ -763,109 +757,213 @@ a:focus-visible {
 }
 
 
-/* ========== Photo background zones ========== */
+/* ========== Photo background zones ==========
+   Crossfade between photos: each image lives on ::after and is
+   masked to transparent at the seam. Zones themselves are
+   transparent so the photo below shows through — no black bar.
+   Darkening/vignette stay on the photos for readability, but
+   there are NO extra dark gradients at the boundaries.
+*/
 .bg-zone {
   position: relative;
-  isolation: isolate;
-  background-color: #09090c;
-  /* 1920x1027 — пропорции сохраняются, без растягивания */
+  background-color: transparent;
+  background-image: none;
+}
+
+/* Photo layer */
+.bg-zone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
-.bg-zone-1 {
+/* Zone 1 — full at top, soft fade out toward next photo */
+.bg-zone-1::after {
   background-image: url("backgr1.png");
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 62%,
+    rgba(0, 0, 0, 0.85) 74%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 62%,
+    rgba(0, 0, 0, 0.85) 74%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
 }
 
-.bg-zone-2 {
+/* Zone 2 — soft fade in from previous, soft fade out toward next */
+.bg-zone-2::after {
   background-image: url("backgr2.png");
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    rgba(0, 0, 0, 0.85) 26%,
+    #000 38%,
+    #000 62%,
+    rgba(0, 0, 0, 0.85) 74%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    rgba(0, 0, 0, 0.85) 26%,
+    #000 38%,
+    #000 62%,
+    rgba(0, 0, 0, 0.85) 74%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
 }
 
-.bg-zone-3 {
+/* Zone 3 — soft fade in from previous, full at bottom */
+.bg-zone-3::after {
   background-image: url("backgr3.png");
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    rgba(0, 0, 0, 0.85) 26%,
+    #000 38%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    rgba(0, 0, 0, 0.85) 26%,
+    #000 38%,
+    #000 100%
+  );
 }
 
-/* Darken + vignette over each photo so text stays readable */
+/* Darkening + vignette on the photo — full strength, no edge kill */
 .bg-zone::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
   background:
-    /* overall darkening */
     linear-gradient(180deg, rgba(9, 9, 12, 0.48) 0%, rgba(9, 9, 12, 0.55) 50%, rgba(9, 9, 12, 0.62) 100%),
-    /* soft vignette from edges */
     radial-gradient(ellipse 80% 70% at 50% 45%, transparent 0%, transparent 38%, rgba(0, 0, 0, 0.40) 75%, rgba(0, 0, 0, 0.70) 100%);
+  /* match the photo mask so overlay doesn't hang past the faded photo */
+  -webkit-mask-image: inherit;
+  mask-image: inherit;
+}
+
+.bg-zone-1::before {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 62%,
+    rgba(0, 0, 0, 0.85) 74%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 62%,
+    rgba(0, 0, 0, 0.85) 74%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+}
+
+.bg-zone-2::before {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    rgba(0, 0, 0, 0.85) 26%,
+    #000 38%,
+    #000 62%,
+    rgba(0, 0, 0, 0.85) 74%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    rgba(0, 0, 0, 0.85) 26%,
+    #000 38%,
+    #000 62%,
+    rgba(0, 0, 0, 0.85) 74%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+}
+
+.bg-zone-3::before {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    rgba(0, 0, 0, 0.85) 26%,
+    #000 38%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    rgba(0, 0, 0, 0.85) 26%,
+    #000 38%,
+    #000 100%
+  );
 }
 
 .bg-zone > * {
   position: relative;
-  z-index: 1;
-}
-
-/* Smooth blurred transitions between zones (dissolve through dark) */
-.bg-blend {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: clamp(100px, 14vw, 180px);
   z-index: 2;
-  pointer-events: none;
 }
 
-.bg-blend-bottom {
-  bottom: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(9, 9, 12, 0) 0%,
-    rgba(9, 9, 12, 0.25) 28%,
-    rgba(9, 9, 12, 0.65) 62%,
-    rgba(9, 9, 12, 0.92) 88%,
-    #09090c 100%
-  );
+/* No dark blend strips — pure photo crossfade */
+.bg-blend {
+  display: none;
 }
 
-.bg-blend-top {
-  top: 0;
-  background: linear-gradient(
-    to bottom,
-    #09090c 0%,
-    rgba(9, 9, 12, 0.92) 12%,
-    rgba(9, 9, 12, 0.65) 38%,
-    rgba(9, 9, 12, 0.25) 72%,
-    rgba(9, 9, 12, 0) 100%
-  );
-}
-
-/* Pull zones together so blends overlap and feel continuous */
+/* Overlap = crossfade region */
 .bg-zone-1 {
-  margin-bottom: -80px;
-  padding-bottom: 80px;
+  margin-bottom: -140px;
+  padding-bottom: 140px;
 }
 
 .bg-zone-2 {
-  margin-top: -80px;
-  margin-bottom: -80px;
-  padding-top: 80px;
-  padding-bottom: 80px;
+  margin-top: -140px;
+  margin-bottom: -140px;
+  padding-top: 140px;
+  padding-bottom: 140px;
 }
 
 .bg-zone-3 {
-  margin-top: -80px;
-  padding-top: 80px;
+  margin-top: -140px;
+  padding-top: 140px;
 }
 
-/* Footer sits on the photo zone — slightly stronger dark bar */
 .bg-zone-3 .site-footer {
   background: rgba(0, 0, 0, 0.35);
   border-top-color: rgba(255, 255, 255, 0.08);
   margin-top: 20px;
 }
 
-/* Cards stay legible on photo */
 .bg-zone .content-card,
 .bg-zone .feature-card,
 .bg-zone .link-card,
@@ -881,7 +979,6 @@ a:focus-visible {
   backdrop-filter: blur(8px);
 }
 
-/* Hero no longer needs decorative glows */
 .hero-section {
   padding-top: clamp(56px, 9vw, 110px);
 }
@@ -900,8 +997,19 @@ a:focus-visible {
     padding-top: 24px;
   }
 
-  .bg-blend {
-    height: 72px;
+  .bg-zone::after {
+    background-attachment: scroll;
+  }
+
+  /* on mobile without overlap, keep photos fully visible */
+  .bg-zone-1::after,
+  .bg-zone-1::before,
+  .bg-zone-2::after,
+  .bg-zone-2::before,
+  .bg-zone-3::after,
+  .bg-zone-3::before {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
@@ -977,11 +1085,6 @@ a:focus-visible {
   -webkit-backdrop-filter: blur(10px);
 }
 
-/* page-rules: no fixed gradient wash over photo zones */
-body.page-rules::before {
-  background: transparent;
-}
-
 @media (max-width: 720px) {
   .bg-zone-rules-1,
   .bg-zone-rules-2,
@@ -1016,7 +1119,6 @@ html {
 
 body.page-rules {
   position: relative;
-  isolation: isolate;
   background: transparent;
 }
 
