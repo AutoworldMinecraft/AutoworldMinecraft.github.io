@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <meta name="description" content="Autoworld — приватный ванильный сервер Minecraft 1.21.4 с дружным сообществом, регулярными событиями и бесплатной проходкой.">
+  <title>Autoworld — Приватный сервер Minecraft 1.21.4</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="Autoworld — Приватный сервер Minecraft">
+  <meta property="og:description" content="Ванильное выживание 1.21.4, дружное комьюнити и бесплатная проходка. Присоединяйся!">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Autoworld">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img class="brand-favicon" src="favicon.png" alt="" width="37" height="37">
+        <img class="brand-logo" src="logo.png" alt="Autoworld">
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="rules.html">Правила</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="https://t.me/AW_FB_bot" target="_blank" rel="noopener">Подать заявку <span>↗</span></a>
+      <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Меню">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Zone 1: backgr1 — hero + facts -->
+    <div class="bg-zone bg-zone-1">
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              MINECRAFT 1.21.4 · ПРИВАТНЫЙ СЕРВЕР
+            </div>
+            <h1>Ванильный мир.<br><span>Дружное комьюнити.</span><br>Свободная проходка.</h1>
+            <p class="hero-lead">
+              Autoworld — приватный сервер Minecraft с чистым ванильным выживанием.
+              Без гриферства и воровства, с понятными правилами и людьми, которые реально помогают.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://t.me/AW_FB_bot" target="_blank" rel="noopener">
+                Подать заявку <span>↗</span>
+              </a>
+              <a class="button button-quiet" href="rules.html">Читать правила</a>
+            </div>
+            <button class="server-address" type="button" id="copyIp" title="Скопировать IP">
+              <span class="server-pulse"></span>
+              <span class="server-label">IP сервера</span>
+              <code>autoworld.space</code>
+            </button>
+            <span class="copy-feedback" id="copyStatus" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-facts">
+        <div class="container facts-grid">
+          <div>
+            <strong>1.21.4</strong>
+            <span>Актуальная<br>версия Minecraft</span>
+          </div>
+          <div>
+            <strong>0 ₽</strong>
+            <span>Проходка<br>бесплатная</span>
+          </div>
+          <div>
+            <strong>Ваниль</strong>
+            <span>Без лишних<br>плагинов и доната</span>
+          </div>
+        </div>
+      </section>
+      <div class="bg-blend bg-blend-bottom" aria-hidden="true"></div>
+    </div>
+
+    <!-- Zone 2: backgr2 — about + features -->
+    <div class="bg-zone bg-zone-2">
+      <div class="bg-blend bg-blend-top" aria-hidden="true"></div>
+      <section class="section-block" id="about">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">О СЕРВЕРЕ</div>
+            <h2>Простое выживание<br><span>без лишнего шума.</span></h2>
+            <p>Чистый ванильный геймплей, спокойное комьюнити и правила, которые реально работают.</p>
+          </div>
+          <div class="content-card">
+            <p>Autoworld — ванильный сервер Minecraft на версии 1.21.4. Здесь нет перегруженных плагинов, платного доната за привилегии и хаотичного гриферства.</p>
+            <p>Дружелюбное сообщество всегда готово помочь новичку, а администрация следит за тем, чтобы игра оставалась комфортной для всех.</p>
+            <p>Попасть к нам просто: подаёшь заявку в Telegram-боте, после одобрения получаешь проходку и можешь сразу начинать строить, исследовать и выживать.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">ПОЧЕМУ AUTOWORLD</div>
+            <h2>Что тебя ждёт<br><span>на сервере.</span></h2>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <span class="feature-number">01 / ВАНИЛЬ</span>
+              <div class="feature-icon">◈</div>
+              <h3>Чистое выживание</h3>
+              <p>Классический Minecraft без лишних модификаций. Только то, что делает игру настоящей.</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-number">02 / СООБЩЕСТВО</span>
+              <div class="feature-icon">✧</div>
+              <h3>Дружелюбные игроки</h3>
+              <p>Никакого гриферства и воровства. Администрация всегда следит за порядком и соблюдением правил.</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-number">03 / ПРАВИЛА</span>
+              <div class="feature-icon">⌘</div>
+              <h3>Понятные границы</h3>
+              <p>Чёткие правила чата, торговли, магистралей в Незере и общего поведения. Читай и играй спокойно.</p>
+              <a class="feature-link" href="rules.html">Открыть правила <b>↗</b></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="bg-blend bg-blend-bottom" aria-hidden="true"></div>
+    </div>
+
+    <!-- Zone 3: backgr3 — media + CTA -->
+    <div class="bg-zone bg-zone-3">
+      <div class="bg-blend bg-blend-top" aria-hidden="true"></div>
+      <section class="section-block" id="media">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">НАШИ МЕДИА</div>
+            <h2>Будь в курсе<br><span>всего важного.</span></h2>
+            <p>Новости, ивенты и общение — в наших соцсетях.</p>
+          </div>
+          <div class="links-grid">
+            <div class="link-card">
+              <h3>Telegram</h3>
+              <p>Основной канал сервера: новости, объявления и общение.</p>
+              <a class="button button-primary" href="https://t.me/autoworldspacetg" target="_blank" rel="noopener">Перейти ↗</a>
+            </div>
+            <div class="link-card">
+              <h3>YouTube</h3>
+              <p>Видео с сервера, обзоры и записи событий.</p>
+              <a class="button button-primary" href="https://www.youtube.com/@autoworldspace" target="_blank" rel="noopener">Перейти ↗</a>
+            </div>
+            <div class="link-card">
+              <h3>TikTok</h3>
+              <p>Короткие ролики и моменты с Autoworld.</p>
+              <a class="button button-primary" href="https://www.tiktok.com/@autoworldspace" target="_blank" rel="noopener">Перейти ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" style="padding-top: 20px;">
+        <div class="container">
+          <div class="cta-strip">
+            <div>
+              <div class="eyebrow">ГОТОВ НАЧАТЬ?</div>
+              <h2>Подай заявку и зайди на сервер</h2>
+              <p>Проходка бесплатная. После одобрения заявки ты сразу можешь играть.</p>
+            </div>
+            <a class="button button-primary" href="https://t.me/AW_FB_bot" target="_blank" rel="noopener">
+              Получить проходку ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="index.html">
+        <img class="brand-favicon" src="favicon.png" alt="" width="34" height="34">
+        <img class="brand-logo" src="logo.png" alt="Autoworld">
+      </a>
+      <p>© 2026 Autoworld. Не является официальным продуктом Minecraft. Не одобрено и не связано с Mojang или Microsoft.</p>
+      <div class="footer-links">
+        <a href="https://t.me/AW_FB_bot" target="_blank" rel="noopener">Получить проходку</a>
+        <a href="https://t.me/autoworldspacetg" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://www.youtube.com/@autoworldspace" target="_blank" rel="noopener">YouTube</a>
+        <a href="rules.html">Правила</a>
+      </div>
+      <small>IP: autoworld.space</small>
+    </div>
+  </footer>
+    </div>
+  </main>
+
+
+
+  <script>
+    // Mobile menu
+    const toggle = document.getElementById('mobileToggle');
+    const nav = document.getElementById('siteNav');
+    toggle?.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      toggle.textContent = nav.classList.contains('open') ? '✕' : '☰';
+    });
+
+    // Copy IP
+    const copyBtn = document.getElementById('copyIp');
+    const status = document.getElementById('copyStatus');
+    copyBtn?.addEventListener('click', async () => {
+      const ip = 'autoworld.space';
+      try {
+        await navigator.clipboard.writeText(ip);
+        status.textContent = 'IP скопирован: ' + ip;
+      } catch {
+        status.textContent = 'Скопируйте вручную: ' + ip;
+      }
+      setTimeout(() => { status.textContent = ''; }, 2500);
+    });
+  </script>
+</body>
+</html>
